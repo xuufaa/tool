@@ -1,11 +1,10 @@
-# 🧰 xuufaa/tool · 个人工具箱
+# 🧰 tool · 个人工具箱
 
 把每天用得上、又不想开网页/装 App 的小计算，做成一个**复制下来就能跑的终端脚本**。
 
-目前收录 2 个工具、6 个版本，全部是**零第三方依赖**的单文件 Python 脚本：不需要 `pip install`，不需要虚拟环境，装好 Python 就能用。
+目前收录 2 个工具、2 个版本，全部是**零第三方依赖**的单文件 Python 脚本：不需要 `pip install`，不需要虚拟环境，装好 Python 就能用。
 
 - 📦 **CopyDownloadTime** —— 下载 / 传输完成时间预估器：输入文件大小和速度，实时显示进度条、已用时间、剩余时间与预计完成时间
-- 🎬 **time.py** —— 视频倍速计时器：倍速播放一段视频，它什么时候放完？
 
 ---
 
@@ -29,15 +28,12 @@ git clone https://github.com/xuufaa/tool.git
 cd tool
 ```
 
-### CopyDownloadTime —— 预估下载/拷贝完成时间
+### CopyDownloadTime —— NAS预估下载/拷贝完成时间
 
 交互式运行，按提示输入两个数字即可：
 
 ```bash
 python CopyDownloadTime_v7.4.py --static
-```
-
-```
 📦 CopyDownloadTime v7.4 - 智能高效版
 --------------------------------------------------
 请输入文件大小（支持 M/G/T/P，默认GB）：1.5g
@@ -57,26 +53,6 @@ python CopyDownloadTime_v7.4.py --static
 ```bash
 python CopyDownloadTime_v7.4.py --static   # 静态结果，一次算完
 python CopyDownloadTime_v7.4.py            # 实时进度模拟，Ctrl+C 可中断
-```
-
-### time.py —— 视频倍速播放计时
-
-```bash
-python time.py
-```
-
-```
-请输入视频时长（格式：6:22:22，或分钟数，136）：2:30
-请输入播放速度（倍速，例如 1.5 或 2）：1.5
-视频倍速后的花费时长是：1:40:00 (100:00)
-视频播放完成时间为：18:25:44
-```
-
-- 时长支持 `时:分:秒`（`6:22:22`）、`分:秒`（`2:30`）或**纯分钟数**（`136` 表示 136 分钟）。
-- 倍速可以填小数，例如 `1.25`、`1.5`、`2`。
-- 当天能播完只显示时刻（`18:25:44`）；跨天则会带上日期（`2026-12-16 00:10:00`）。
-- 播放时长超过 100 分钟时，会同时给出 `时:分:秒` 与总分钟数两种写法。
-
 ---
 
 ## 📂 目录结构
@@ -85,10 +61,6 @@ python time.py
 tool/
 ├── CopyDownloadTime_v7.4.py   ⭐ 下载/传输计时器 · 当前推荐版（实时进度条 + --static 静态模式）
 ├── CopyDownloadTime_v7.3.py    v7 系列基础版：简洁、稳定、高效，带实时进度条
-├── CopyDownloadTimev6_6.py     v6.6：智能输入 + 自动速度单位，只算结果、不画进度条
-├── CopyDownloadTime-V6.py      V6：自动单位识别 + 自适应刷新频率的进度条版
-├── CopyDownloadTime.py         初版：固定 MB 单位的进度条版
-├── time.py                    ⭐ 视频倍速播放计时器
 └── README.md
 ```
 
@@ -102,29 +74,17 @@ tool/
 
 | 版本 | 文件 | 主要变化 |
 | --- | --- | --- |
-| 初版 | `CopyDownloadTime.py` | 输入文件大小（默认 MB，`G` 结尾按 GB 算）和平均速度，每秒刷新进度条，显示已用 / 剩余时间 |
-| V6 | `CopyDownloadTime-V6.py` | 文件大小支持 `MB` / `GB` / `TB` / `PB` 自动识别与换算；速度自动在 MB/s ↔ GB/s 间切换；刷新频率随总时长自适应，秒传也能看到进度 |
-| v6.6 | `CopyDownloadTimev6_6.py` | 输入更聪明：不写单位时**根据文件大小自动决定速度单位**；只输出「预计用时 / 预计完成时间」，适合只想要结果的场景 |
 | v7.3 | `CopyDownloadTime_v7.3.py` | 精简代码、统一单位换算；进度条同时显示「预计完成时间」并原位刷新 |
 | **v7.4** ⭐ | `CopyDownloadTime_v7.4.py` | 在 v7.3 基础上增加 `--static` 静态模式：一次算完四个数字，不做动画 |
 
 > V6 的速度输入只接受纯数字，单位固定为 MB/s；从 v6.6 起则可以直接写 `100m` / `2g` 这类带单位的速度，且文件大小支持 `M/G/T/P` 单字母简写。
 
-### time.py
 
-| 版本 | 主要变化 |
-| --- | --- |
-| 初版（`time6.py`） | 输入视频时长与倍速，输出倍速后的播放时长和完成时刻 |
-| 现版（`time.py`） | 支持 `时:分:秒` / `分:秒` / 纯分钟三种时长格式；跨天自动显示日期；长视频同时给出 `H:MM:SS` 与总分钟数 |
-
----
 
 ## 📝 更新记录
 
-- **2026-12-15** · 仓库新增 README；统一整理版本说明与用法；`CopyDownloadTime_v7.3.py` 作者署名更新
-- **2025-10-23** · 清理冗余的 `CopyDownloadTime7.py`
-- **2025-10-22** · 新增 `CopyDownloadTime_v7.4.py`（静态模式）、`CopyDownloadTime_v7.3.py`（预计完成时间）；`CopyDownloadTimev6_6.py`（不带进度条的智能输入版）
-- **2025-10-19** · 新增 `time.py`（视频时间计时器）
+- **2025-10-22** · 新增 `CopyDownloadTime_v7.4.py`（静态模式）
+
 
 ---
 
@@ -134,9 +94,6 @@ tool/
 
 - GitHub：<https://github.com/xuufaa>
 - 博客：<https://law.xuufaa.com/posts/my-digital-hub/>
-- 邮箱：<law@xuufaa.com>
-
-> 白天读法条，晚上写笔记。把日常里反复用到的小工具顺手记在这里。
 
 ## 📄 许可
 
