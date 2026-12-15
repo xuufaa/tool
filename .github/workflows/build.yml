@@ -1,0 +1,43 @@
+name: Build standalone apps
+
+on:
+  push:
+    paths:
+      - "CopyDownloadTime_v7.4.py"
+      - ".github/workflows/build.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        include:
+          - os: ubuntu-latest
+            name: linux
+          - os: windows-latest
+            name: windows
+          - os: macos-latest
+            name: macos
+
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install build tools
+        run: pip install pyinstaller colorama
+
+      - name: Build executable
+        run: pyinstaller --clean --onefile --name CopyDownloadTime CopyDownloadTime_v7.4.py
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CopyDownloadTime-${{ matrix.name }}
+          path: dist/CopyDownloadTime*
