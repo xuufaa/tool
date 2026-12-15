@@ -1,6 +1,6 @@
 # CopyDownloadTime_v7.3.py
 # 简洁·稳定·高效版
-# 作者：enn-yaa 定制旗舰版
+# 作者：xuufaa 定制旗舰版
 
 import time, sys, platform, subprocess
 from datetime import datetime, timedelta
